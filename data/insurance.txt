@@ -1,0 +1,11 @@
+What is the minimum balance required for a savings account?
+- The minimum balance required for a savings account is ₹5,000.
+
+What are the types of insurance policies?
+- Life Insurance, Health Insurance, Vehicle Insurance, Home Insurance.
+
+Context for LLM: What is the minimum balance required for a savings account?
+- The minimum balance required for a savings account is ₹5,000.
+
+What are the types of insurance policies?
+- Life Insurance, Health Insurance, Vehicle Insurance, Home Insurance.

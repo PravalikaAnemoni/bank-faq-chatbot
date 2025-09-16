@@ -1,0 +1,31 @@
+This file contains frequently asked questions that will be used as part of the knowledge base for the chatbot.
+
+What is the bank's customer service number?
+You can reach our customer service at 1-800-123-4567.
+
+What are the bank's operating hours?
+Our bank operates from 9 AM to 5 PM, Monday to Friday.
+
+How can I open a new bank account?
+To open a new bank account, you can visit any of our branches or apply online through our website.
+
+What documents do I need to open an account?
+You will need a valid government-issued ID, proof of address, and your Social Security number.
+
+How can I reset my online banking password?
+You can reset your password by clicking on the "Forgot Password" link on the login page and following the instructions.
+
+What should I do if I suspect fraud on my account?
+If you suspect fraud, please contact our customer service immediately to report the issue.
+
+Are there any fees associated with my account?
+Yes, there may be monthly maintenance fees and transaction fees depending on the type of account you have. Please refer to our fee schedule for more details.
+
+How can I apply for a loan?
+You can apply for a loan by visiting our website or any of our branches. Our loan officers will assist you with the application process.
+
+What is the interest rate on savings accounts?
+Interest rates on savings accounts vary based on the account type and current market conditions. Please check our website for the latest rates.
+
+How can I close my bank account?
+To close your bank account, please visit your local branch or contact customer service for assistance.

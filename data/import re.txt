@@ -1,0 +1,14 @@
+import re
+
+def chunk_text(text: str, chunk_size: int, overlap: int) -> List[str]:
+    # Split by paragraphs
+    paragraphs = [p.strip() for p in re.split(r'\n\s*\n', text) if p.strip()]
+    chunks = []
+    i = 0
+    while i < len(paragraphs):
+        chunk = "\n".join(paragraphs[i:i+chunk_size])
+        chunks.append(chunk)
+        if i + chunk_size >= len(paragraphs):
+            break
+        i += chunk_size - overlap if chunk_size > overlap else 1
+    return chunks
