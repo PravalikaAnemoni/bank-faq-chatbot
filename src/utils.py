@@ -8,6 +8,10 @@ from PyPDF2 import PdfReader
 from PyPDF2.errors import PdfReadError
 import docx
 import re
+import nltk
+from nltk.tokenize import sent_tokenize
+
+nltk.download('punkt')
 
 def load_txt(path: str) -> str:
     with open(path, 'r', encoding='utf-8') as f:
@@ -44,19 +48,10 @@ def load_documents(data_dir: str) -> List[Tuple[str, str]]:
             docs.append((fname, load_docx(fpath)))
     return docs
 
-def chunk_text(text: str, chunk_size: int, overlap: int) -> List[str]:
-    """
-    Splits text into chunks with overlap.
-    Ensures forward progress even if overlap >= chunk_size.
-    """
-    # Split by paragraphs
-    paragraphs = [p.strip() for p in re.split(r'\n\s*\n', text) if p.strip()]
+def chunk_text(text, chunk_size=5, overlap=2):
+    sentences = sent_tokenize(text)
     chunks = []
-    i = 0
-    while i < len(paragraphs):
-        chunk = "\n".join(paragraphs[i:i+chunk_size])
+    for i in range(0, len(sentences), chunk_size - overlap):
+        chunk = " ".join(sentences[i:i+chunk_size])
         chunks.append(chunk)
-        if i + chunk_size >= len(paragraphs):
-            break
-        i += chunk_size - overlap if chunk_size > overlap else 1
     return chunks

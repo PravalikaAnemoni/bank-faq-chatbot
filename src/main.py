@@ -6,6 +6,7 @@ import os
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 
 from .config import DATA_DIR, CHUNK_SIZE, CHUNK_OVERLAP
 from .utils import load_documents, chunk_text
@@ -15,6 +16,15 @@ from .doc_parser import parse_document  # You need to implement this
 
 # Initialize FastAPI app
 app = FastAPI(title="Bank FAQ RAG Chatbot")
+
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Global pipeline instance initialized at startup
 rag_pipeline: RAGPipeline = None
@@ -68,11 +78,3 @@ def health():
 # Serve static files (frontend)
 frontend_dir = os.path.join(os.path.dirname(__file__), "static")
 app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="static")
-
-@app.post("/upload")
-async def upload_document(file: UploadFile = File(...)):
-    ext = os.path.splitext(file.filename)[1].lower()
-    content = await file.read()
-    chunks = parse_document(content, ext)
-    vector_store.add_documents(chunks, source=file.filename)
-    return {"status": "uploaded", "chunks": len(chunks)}
